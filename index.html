@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aspen dinners</title>
+<meta name="description" content="The two nights we cook in Aspen: groceries, recipes, timing.">
+<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+/* Meal prep board. One person's kitchen tool: paper, ink, a red pen.
+   Two inks (pen red, herb green), four spacing steps, a 1.25 type scale.
+   Newsreader for anything you'd read aloud; the phone's own font for lists; mono for the receipt and the clock. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#f5f0e6,#171512); --card:light-dark(#fffcf5,#201d19); --ink:light-dark(#24201b,#ece5d8);
+  --soft:light-dark(#756c60,#a3998b); --rule:light-dark(#e3dccf,#2f2a24); --line:light-dark(#d6cebf,#3a342d);
+  --pen:light-dark(#b23a22,#ef7a5c); --herb:light-dark(#36694a,#86c29b);
+  --shadow:light-dark(rgba(60,40,15,.28),rgba(0,0,0,.55));
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px;
+  --t1:14px; --t2:17.5px; --t3:22px; --t4:27.5px;
+  --serif:"Newsreader",Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%;hanging-punctuation:first}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t2)/1.45 var(--sans);overflow-x:clip;
+  font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;
+  padding:0 max(var(--s2),env(safe-area-inset-right)) var(--s4) max(var(--s2),env(safe-area-inset-left))}
+.wrap{max-width:660px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.12;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:var(--t4)}h2{font-size:var(--t3)}
+h3{font:600 12px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-top:var(--s1)}
+p{margin:0;text-wrap:pretty}a{color:var(--pen);text-underline-offset:3px;text-decoration-thickness:1px}
+.soft{color:var(--soft)}.small{font-size:var(--t1)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
+
+header{padding:calc(env(safe-area-inset-top) + var(--s4)) 0 var(--s3);display:grid;gap:10px}
+header .kicker{font:italic 400 var(--t2)/1.3 var(--serif);color:var(--soft)}
+header .sum{font-size:var(--t1);color:var(--soft);max-width:34em}
+header .sum b{color:var(--ink);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;
+  padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--soft);font:500 var(--t2) var(--serif);padding:14px 0 12px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--pen)}
+section{display:grid;gap:var(--s3)}section[hidden]{display:none}
+.progress{height:2px;margin-top:calc(-1*var(--s3) - 1px);margin-bottom:calc(var(--s3) - 2px);position:relative;z-index:6}
+.progress i{display:block;height:100%;background:var(--herb);width:0;transition:width .4s var(--ease)}
+
+/* ingredients: cut-outs sitting on the page, one light, one shadow */
+.ph{flex:none;width:52px;height:52px;display:grid;place-items:center}
+.ph img{max-width:100%;max-height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px var(--shadow))}
+.ph.sm{width:40px;height:40px}
+.ph i{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:italic 500 21px/1 var(--serif);color:var(--soft);background:var(--card)}
+
+
+/* a checklist row: a box you tick and a red pen line through the name */
+.row{display:flex;align-items:center;gap:14px;padding:6px 0;min-height:62px}
+.row+.row,.row+.more+.row{border-top:1px solid var(--rule)}
+.tick{flex:none;width:22px;height:22px;border:1.5px solid var(--line);border-radius:4px;background:var(--card);position:relative;transition:border-color .2s}
+.tick svg{position:absolute;inset:-5px -3px -3px -1px;width:28px;height:28px;overflow:visible}
+.tick path{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .28s var(--ease)}
+.row[aria-checked=true] .tick{border-color:var(--soft)}
+.row[aria-checked=true] .tick path{stroke-dashoffset:0}
+.hit{display:flex;align-items:center;gap:14px;flex:1;text-align:left;min-height:48px}
+.hit:active .tick{transform:scale(.92)}
+.txt{flex:1;display:grid;gap:1px}
+.txt b{font-weight:500;transition:color .32s}
+.nm{background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 60%/0% 2px;transition:background-size .32s var(--ease);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.txt>span{font-size:var(--t1);color:var(--soft)}
+.row[aria-checked=true] .txt b{color:var(--soft)}.row[aria-checked=true] .nm{background-size:100% 2px}
+.row[aria-checked=true] .ph{opacity:.4;transition:opacity .3s}
+.info{flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--soft)}
+.info::before,.info::after{content:"";grid-area:1/1;width:12px;height:1.5px;background:currentColor;transition:transform .25s var(--ease)}
+.info::after{transform:rotate(90deg)}
+.info[aria-expanded=true]{color:var(--ink)}.info[aria-expanded=true]::before{transform:rotate(45deg)}.info[aria-expanded=true]::after{transform:rotate(135deg)}
+.more{font-size:var(--t1);color:var(--soft);padding:0 0 14px calc(22px + 52px + 28px);display:grid;gap:3px}
+.more[hidden]{display:none}
+.more em{font-style:normal;color:var(--ink)}
+.aisle{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
+.aisle span{font:italic var(--t1) var(--serif);color:var(--soft)}
+.aisle.done h2{color:var(--soft)}
+
+/* recipes: index cards */
+.toc{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s2);margin:0 calc(-1*var(--s2));padding:4px var(--s2) 10px}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;width:156px;scroll-snap-align:start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:10px 12px 12px;display:grid;gap:6px;font:500 15px/1.25 var(--serif);box-shadow:0 1px 0 var(--rule),0 6px 14px -10px var(--shadow)}
+.toc a:active{transform:translateY(1px)}
+.still{display:flex;justify-content:center;align-items:flex-end;height:74px;gap:0}
+.still{gap:2px}.still img{height:100%;max-width:33%;object-fit:contain;filter:drop-shadow(0 4px 3px var(--shadow))}
+.still img:nth-child(2){height:84%;z-index:1}.still img:nth-child(3){height:92%}
+article{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:var(--s3) var(--s2) var(--s2);display:grid;gap:14px;
+  box-shadow:0 1px 0 var(--rule),0 14px 30px -22px var(--shadow);position:relative}
+article .still{height:150px;margin-bottom:4px}
+article header{padding:0;gap:6px;border-bottom:2px solid var(--pen);padding-bottom:12px}
+article h2{font-size:var(--t4)}
+.meta{font-size:var(--t1);color:var(--soft)}
+.macro{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--t1);color:var(--soft)}
+.macro b{color:var(--ink);font-weight:600}
+.ol{counter-reset:s}
+.ol .row{align-items:flex-start;min-height:0;padding:12px 0}
+.ol .tick{counter-increment:s;border:0;background:none;width:22px;font:500 var(--t2)/1.4 var(--serif);color:var(--soft);text-align:center}
+.ol .tick::before{content:counter(s)}
+.ol .row[aria-checked=true] .tick::before{opacity:.35}.ol .nm,.tl .nm{background:none}
+.ol .txt b{font-weight:400;line-height:1.5}
+.ing .row{min-height:50px;padding:5px 0}
+details{font-size:var(--t1)}
+details summary{cursor:pointer;color:var(--soft);list-style:none;font-style:italic;font-family:var(--serif);font-size:15px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +"}details[open] summary::after{content:" –"}
+details p{margin-top:6px;color:var(--soft)}
+
+/* cook */
+.time{flex:none;width:58px;font:500 13px/1.6 var(--mono);color:var(--soft);padding-top:1px}
+.tl .row{align-items:flex-start;padding:12px 0}
+.tl .txt b{font-weight:400;line-height:1.5}
+.tl .hit,.ol .hit{align-items:flex-start}.tl .tick{margin-top:2px}
+
+/* numbers */
+.big{font:500 30px/1 var(--serif)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.stat div{display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:var(--t1)}
+td,th{padding:10px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400;vertical-align:top}
+th{color:var(--soft);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td.n,th.n{text-align:right;white-space:nowrap;padding-left:14px}
+tr:last-child td{border-bottom:0}
+.bar{display:flex;height:5px;margin-top:8px;gap:2px}
+.bar i{border-radius:1px}.bar i:nth-child(1){background:var(--herb)}.bar i:nth-child(2){background:var(--line)}.bar i:nth-child(3){background:var(--pen)}
+.key{font-size:var(--t1);color:var(--soft)}.key b{font-weight:500}.key .p{color:var(--herb)}.key .f{color:var(--pen)}
+
+/* the receipt */
+.receipt{justify-self:center;width:min(100%,360px);background:var(--card);font:13px/1.6 var(--mono);color:var(--ink);padding:22px 20px 30px;
+  box-shadow:0 10px 24px -16px var(--shadow);--z:8px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) var(--z) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) var(--z) repeat-x}
+.receipt .c{text-align:center;text-transform:uppercase;letter-spacing:.08em}
+.receipt .l{display:flex;gap:6px}.receipt .l span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.receipt .l::before{content:"";order:1;flex:1;border-bottom:1px dotted var(--line);margin-bottom:5px}
+.receipt .l span:last-child{order:2}
+.receipt hr{border:0;border-top:1px dashed var(--line);margin:10px 0}
+.receipt .t{font-weight:700}
+
+footer{margin-top:var(--s4);font-size:var(--t1);color:var(--soft);display:grid;gap:6px;border-top:1px solid var(--line);padding-top:var(--s2)}
+footer a{color:var(--soft)}
+.reset{color:var(--pen);font-size:var(--t1);justify-self:start}
+@media (min-width:760px){body{padding-left:var(--s4);padding-right:var(--s4)}.toc{margin:0;padding:4px 0 10px}article{padding:var(--s4) var(--s4) var(--s3)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker" id="when"></p>
+  <h1 id="title"></h1>
+  <p class="sum" id="sum"></p>
+</header>
+<nav aria-label="Sections">
+  <a href="#shop">Groceries</a><a href="#recipes">Recipes</a><a href="#cook">Timing</a><a href="#macros">Macros</a><a href="#cost">Cost</a>
+</nav>
+<div class="progress" id="prog" aria-hidden="true"><i></i></div>
+<section id="v-shop"></section>
+<section id="v-recipes" hidden></section>
+<section id="v-cook" hidden></section>
+<section id="v-macros" hidden></section>
+<section id="v-cost" hidden></section>
+<footer id="foot"></footer>
+</div>
+
+<script src="foods.js"></script>
+<script src="recipes.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+/* ==================== THE CURRENT PLAN ====================
+   Pick recipes from recipes.js and how many batches of each. Foods, prices and pack sizes live in foods.js;
+   the shopping list, prep, costs and totals are all worked out by engine.js.
+   New prep: change the recipes and give id a new value (that starts a fresh checklist).
+   Try any combo without editing: add ?r=pasta*2,bread to the link. */
+const SPEC={
+ id:'aspen-dinners-2026',
+ name:'Two nights in at 42 Nighthawk',
+ when:'Aspen, Dec 29 + Jan 2', store:'Clark’s Market Aspen', storeAddress:'Aspen, delivered through Instacart',
+ priced:'Prices from shop.clarksmarket.com on Dec 22, 2026.',
+ recipes:[{ref:'steak'},{ref:'chix'},{ref:'cod'},{ref:'veg'},{ref:'guac'},{ref:'table'},
+          {ref:'ribeye'},{ref:'salmon'},{ref:'thigh2'},{ref:'potato'},{ref:'asparagus'},{ref:'caesar'}],
+ cookNote:'',
+ timeline:[
+  {head:'Tue Dec 29: Fajita night, eat at 7:00',note:'Back from Ajax around 3:30. One cast iron does everything, in order, while the oven at 200°F holds what’s done.'},
+  {id:'t1.marinate',t:'4:00',text:'Steak and chicken into their marinades (2 zip bags), fridge. Save 2 tsp of each Siete packet for the cod first.'},
+  {id:'t1.chop',t:'5:30',text:'Slice the peppers and onions. Dice ¼ onion fine for the guac. Chop the cilantro. Lime wedges.'},
+  {id:'t1.out',t:'6:00',text:'Meat out of the fridge. Oven to 200°F. Tortillas wrapped in foil, stacks of 10.'},
+  {id:'t1.veg',t:'6:05',text:'Peppers and onions in 2 batches, 8–10 min each, into a dish in the oven.'},
+  {id:'t1.chix',t:'6:25',text:'Chicken thighs, 5–6 min a side to 175°F. Rest under foil in the oven.'},
+  {id:'t1.steak',t:'6:40',text:'Skirt steak, 3–4 min a side, 2 batches. Rest on a board. Tortillas into the oven.'},
+  {id:'t1.cod',t:'6:48',text:'Wipe the pan. Cod, 3–4 min a side. Meanwhile someone makes the guac and sets out the toppings.'},
+  {id:'t1.slice',t:'6:55',text:'Slice the steak across the grain and the chicken into strips. Flake the cod, limes over it.'},
+  {id:'t1.eat',t:'7:00',text:'Everything on the counter, taco bar style.'},
+  {head:'Sat Jan 2: Grill night, eat at 7:30',note:'Order 2 lands about 4–5 PM after the ski return. Check the grill has propane before anything else.'},
+  {id:'t2.grill',t:'5:00',text:'Check the grill and propane. No grill? Ribeyes and chicken go in the cast iron, salmon in the oven.'},
+  {id:'t2.salt',t:'6:15',text:'Ribeyes out and salted. Chicken into its lemon-garlic marinade. Oven to 425°F.'},
+  {id:'t2.pot',t:'6:30',text:'Potatoes halved, oiled, on 2 sheet pans, into the oven, 30–35 min.'},
+  {id:'t2.heat',t:'6:40',text:'Grill on high, lid down. Salmon on its foil with garlic and lemon.'},
+  {id:'t2.chix',t:'6:55',text:'Chicken on, 5–6 min a side.'},
+  {id:'t2.steak',t:'7:00',text:'Ribeyes on, 4–5 min a side. Salmon on its foil, lid closed, 8–10 min.'},
+  {id:'t2.asp',t:'7:05',text:'Potatoes out (hold at 200°F). Asparagus on the grill or in the 425°F oven, 10 min.'},
+  {id:'t2.rest',t:'7:12',text:'Steaks off at 125–128°F, garlic butter on, rest 10 min. Salmon off at 125–130°F. Chicken off at 175°F.'},
+  {id:'t2.salad',t:'7:20',text:'Toss both Caesar kits. Slice the steaks and share them out.'},
+  {id:'t2.eat',t:'7:30',text:'Eat.'}
+ ],
+};
+const TRY=new URLSearchParams(location.search).get('r');
+if(TRY){const rs=TRY.split(',').map(x=>{const [ref,b]=x.trim().split('*');return {ref,batches:+b||1}}).filter(x=>RECIPES[x.ref]);
+  if(rs.length){const key=rs.map(x=>x.ref+(x.batches>1?x.batches:'')).join('-');
+    Object.assign(SPEC,{id:('try-'+key).slice(0,40),name:'',recipes:rs,timeline:undefined,cookNote:'',when:'Trying a combo'});}}
+const PLAN=buildPlan(SPEC,RECIPES,FOODS);
+/* ==================== end of plan ==================== */
+
+/* Old checklist keys (before Dec 17 redesign) → permanent ids. Keep this so checks saved earlier still land on the right item. */
+const OLD={shop:['beef','chicken','sweetpotato','babypotato','onion','redonion','tomato','spinach','basil','greenonion','garlic','lemon','lime','eggs','eggwhite','boursin','parmesan','mozzarella','yogurt','cottage','butter','milk','pasta','broth','tomatopaste','chipotle','pumpkin','syrup','chips','flour','whey','spices','staples','gear'],
+  cook:['t.boil','t.sweet','t.crust','t.beef','t.bakeIn','t.pastaIn','t.sauce','t.breadIn','t.portion','t.breadOut','t.store'],
+  ingOld:{taco:11,bake:11,pasta:16,bread:11}};
+const ALIAS={'prep.scallion':'prep.greenonion','prep.parm':'prep.parmesan'};
+const migrate=o=>{const n={};let ch=false;
+  for(const [k,v] of Object.entries(o||{})){let m=ALIAS[k]||null,x;
+    if(m);
+    else if((x=/^s(\d+)$/.exec(k))&&OLD.shop[+x[1]])m='shop.'+OLD.shop[+x[1]];
+    else if((x=/^c(\d+)$/.exec(k))&&OLD.cook[+x[1]])m=OLD.cook[+x[1]];
+    else if((x=/^(taco|bake|pasta|bread)i(\d+)$/.exec(k))){const r=PLAN.recipes.find(r=>r.id===x[1]);m=r&&r.recipeIngredient[+x[2]]&&r.recipeIngredient[+x[2]].id;}
+    else if((x=/^(taco|bake|pasta|bread)s(\d+)$/.exec(k)))m=x[1]+'.st'+(+x[2]+1);
+    if(m){ch=true;if(v)n[m]=true;} else if(v)n[k]=true;}
+  return {map:n,changed:ch};};
+
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const KEY='mealprep_'+PLAN.id; let ck={};
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');const m=migrate(raw);ck=m.map;if(m.changed)localStorage.setItem(KEY,JSON.stringify(ck));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ck))}catch(e){}};
+const money=n=>'$'+n.toFixed(2);
+const meals=PLAN.recipes.filter(r=>!r.snack), nMeals=meals.reduce((a,r)=>a+r.recipeYield.n,0);
+const avg=k=>Math.round(meals.reduce((a,r)=>a+r.nutrition[k]*r.recipeYield.n,0)/nMeals);
+const buy=PLAN.shop.filter(s=>s.cost&&!s.optional), total=buy.reduce((a,s)=>a+s.cost,0), opt=PLAN.shop.filter(s=>s.optional).reduce((a,s)=>a+s.cost,0);
+const IMG=(k,name)=>k?`<span class="ph"><img src="img/${esc(k)}.webp" alt="" loading="lazy" decoding="async" width="52" height="52" onerror="this.style.display='none'"></span>`:`<span class="ph" aria-hidden="true"><i>${esc((name||'').replace(/^(Fresh|Baby|Liquid|Chicken|Vanilla|Large) /,'')[0]||'').toUpperCase()}</i></span>`;
+const IMGs=k=>k?`<span class="ph sm"><img src="img/${esc(k)}.webp" alt="" loading="lazy" decoding="async" width="40" height="40" onerror="this.style.display='none'"></span>`:`<span class="ph sm"></span>`;
+const TICK=`<span class="tick" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M6 15.5l5 5.2L23.5 6"/></svg></span>`;
+const NUM=`<span class="tick" aria-hidden="true"></span>`;
+const names=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
+const day=new Date(PLAN.id+'T12:00');
+
+$('#when').innerHTML=`<a href="https://griffinw1.github.io/Aspen-Trip/" style="color:inherit">← Aspen itinerary</a>`;
+$('#title').textContent=PLAN.name; document.title='Aspen dinners';
+$('#sum').innerHTML=`<b>Tue Dec 29:</b> steak, chicken and cod fajitas at 7:00. <b>Sat Jan 2:</b> ribeyes, salmon and chicken off the grill at 7:30. Six people, both nights. <b>$${Math.round(total)}</b> of groceries across two Clark’s orders.`;
+
+/* one checklist row; extra = what shows when you open it */
+const row=(id,lead,title,sub,extra,tick=TICK)=>`<div class="row" role="group" aria-checked="${!!ck[id]}" data-row="${esc(id)}">
+  <button class="hit" data-k="${esc(id)}" aria-pressed="${!!ck[id]}">${tick}${lead}<span class="txt"><b><span class="nm">${esc(title)}</span></b>${sub?`<span>${esc(sub)}</span>`:''}</span></button>
+  ${extra?`<button class="info" data-more="${esc(id)}" aria-expanded="false" aria-label="More about ${esc(title)}"></button>`:''}</div>${extra?`<div class="more" id="m-${esc(id)}" hidden>${extra}</div>`:''}`;
+
+function progress(){const ids=PLAN.shop.map(s=>s.id), d=ids.filter(i=>ck[i]).length;
+  $('#prog i').style.width=(location.hash.slice(1)||'shop')==='shop'?d/ids.length*100+'%':'0';}
+const forWhat=s=>s.for?`For the ${names(s.for.toLowerCase().split(', '))}.`:'';
+function shop(){
+  const A=[...new Set(PLAN.shop.map(s=>s.aisle))];
+  $('#v-shop').innerHTML=A.map(a=>{const L=PLAN.shop.filter(s=>s.aisle===a), left=L.filter(s=>!ck[s.id]).length, home=a==='Check at home';
+    return `<div><div class="aisle${left?'':' done'}"><h2>${esc(a)}</h2><span>${left?(home?left+' to check':left+' to get'):'all set'}</span></div>
+    ${L.map(s=>row(s.id,home?'':IMG(s.img,s.name),s.name,s.amount,
+      [s.label&&`<p>Look for <em>${esc(s.label)}</em>.</p>`,s.price&&`<p>${esc(s.price)}. ${esc(forWhat(s))}</p>`,s.note&&`<p>${esc(s.note)}</p>`,s.optional&&`<p>${esc(s.optional)}</p>`].filter(Boolean).join(''))).join('')}</div>`}).join('')
+    +`<p class="small soft">Tick things off as they come in. ${esc(PLAN.store)}, ${esc(PLAN.storeAddress)}.</p><button class="reset" id="clr">Start the list over</button>`;
+  progress();
+}
+const still=(r,n=3)=>{const k=[...new Set([...(r.cover||[]),...r.recipeIngredient.map(i=>i.img).filter(Boolean)])].slice(0,n);
+  if(!k.length)return '';
+  return `<span class="still" aria-hidden="true">${k.map(x=>`<img src="img/${esc(x)}.webp" alt="" loading="lazy">`).join('')}</span>`};
+const NIGHT={tue:'Tue Dec 29: Fajita night',sat:'Sat Jan 2: Grill night'};
+const who=r=>r.author==='Trip plan'?'Written for this trip, no video':`${r.author}’s`;
+function recipes(){
+  const card=r=>{return `<article id="r-${r.id}">
+    ${still(r,4)}
+    <header><p class="meta">${esc(who(r))}. Makes ${r.recipeYield.n} ${esc(r.recipeYield.unit)}.</p><h2>${esc(r.name)}</h2></header>
+    ${r.video?`<a href="${esc(r.video)}" target="_blank" rel="noopener" class="small">Watch ${esc(r.author.split(' ')[0])} make it ↗</a>`:''}
+    ${r.note?`<p class="small soft">${esc(r.note)}</p>`:''}
+    <h3>You need</h3><div class="ing">${r.recipeIngredient.map(i=>row(i.id,IMGs(i.img),i.item,i.amount)).join('')}</div>
+    <h3>Then</h3><div class="ol">${r.recipeInstructions.map(s=>row(s.id,'',s.text,'','',NUM)).join('')}</div></article>`};
+  $('#v-recipes').innerHTML=Object.entries(NIGHT).map(([k,t])=>{const rs=PLAN.recipes.filter(r=>r.night===k);
+    return `<div><h2>${esc(t)}</h2></div><div class="toc">${rs.map(r=>`<a href="#r-${r.id}">${still(r)}${esc(r.name)}</a>`).join('')}</div>${rs.map(card).join('')}`}).join('');
+}
+function cook(){
+  $('#v-cook').innerHTML=`<div><h2>Prep</h2><p class="small soft" style="margin-top:4px">Both nights’ chopping, so you can see it all. Do each night’s on that night.</p></div>`
+  +PLAN.prep.map(g=>`<div><h3>${esc(g.group)}</h3>${g.items.map(i=>row(i.id,i.img?IMGs(i.img):'',i.text,i.amount)).join('')}</div>`).join('')
+  +PLAN.timeline.reduce((h,t)=>h+(t.head?`</div><div><h2>${esc(t.head)}</h2>${t.note?`<p class="small soft" style="margin-top:4px">${esc(t.note)}</p>`:''}</div><div class="tl">`
+     :row(t.id,`<span class="time">${esc(t.t)}</span>`,t.text,'')),'<div>')+'</div>';
+}
+function macros(){
+  const m=r=>{const n=r.nutrition,p=n.proteinContent*4,c=n.carbohydrateContent*4,f=n.fatContent*9,t=p+c+f||1;
+    return `<tr><td>${esc(r.name)}<div class="bar" role="img" aria-label="${Math.round(p/t*100)}% of calories from protein, ${Math.round(c/t*100)}% carbs, ${Math.round(f/t*100)}% fat"><i style="width:${p/t*100}%"></i><i style="width:${c/t*100}%"></i><i style="width:${f/t*100}%"></i></div></td>
+    <td class="n">${n.calories}</td><td class="n"><b style="font-weight:600">${n.proteinContent}</b></td><td class="n">${n.carbohydrateContent}</td><td class="n">${n.fatContent}</td></tr>`};
+  $('#v-macros').innerHTML=`<p class="small soft">Rough guesses for one serving, not weighed. The taco bar row is 2 tortillas plus cheese, sour cream and a handful of chips.</p>`
+   +Object.entries(NIGHT).map(([k,t])=>`<h2>${esc(t)}</h2><table><thead><tr><th>A serving</th><th class="n">Cal</th><th class="n">P</th><th class="n">C</th><th class="n">F</th></tr></thead><tbody>${PLAN.recipes.filter(r=>r.night===k).map(m).join('')}</tbody></table>`).join('')
+   +`<p class="key">Each bar splits the calories: <b class="p">protein</b>, carbs, <b class="f">fat</b>.</p>`;
+}
+function cost(){
+  const nightCost=k=>PLAN.recipes.filter(r=>r.night===k).reduce((a,r)=>a+PLAN.use[r.id],0);
+  const tue=nightCost('tue'), sat=nightCost('sat');
+  const rcpt=(a,title)=>{const L=buy.filter(s=>s.aisle===a),t=L.reduce((x,s)=>x+s.cost,0);return `<div class="receipt" role="img" aria-label="${esc(title)}, ${money(t)}">
+     <p class="c">${esc(PLAN.store)}</p><p class="c">${esc(title)}</p><hr>
+     ${L.map(s=>`<p class="l"><span>${esc(s.name.toUpperCase())}</span><span>${s.cost.toFixed(2)}</span></p>`).join('')}<hr>
+     <p class="l t"><span>DINNER ITEMS</span><span>${t.toFixed(2)}</span></p><hr>
+     <p class="c">Website prices, Dec 22. Before fees and tip.</p></div>`};
+  $('#v-cost').innerHTML=`<div class="stat"><div><span class="big">${money(tue/6)}</span><span class="small soft">a person, fajita night</span></div><div><span class="big">${money(sat/6)}</span><span class="small soft">a person, grill night</span></div><div><span class="big">$${Math.round(total)}</span><span class="small soft">dinner groceries</span></div></div>
+   <table><thead><tr><th>Recipe</th><th class="n">Uses</th></tr></thead><tbody>${PLAN.recipes.map(r=>`<tr><td>${esc(r.name)}</td><td class="n">${money(PLAN.use[r.id])}</td></tr>`).join('')}</tbody></table>
+   <p class="small soft">Only the dinner items. Order 1 also has breakfast, coffee, drinks and mixers (it came to $493.85 with fees and tip).</p>
+   ${rcpt('Order 1, arrives Sun Dec 27','Order 1 · placed Dec 22')}${rcpt('Order 2, for Sat Jan 2','Order 2 · not placed yet')}`;
+}
+const draw=()=>{shop();recipes();cook();macros();cost()};
+const sync=o=>window.MPSync&&window.MPSync.set(o);
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-k]');
+  if(h){const k=h.dataset.k,v=!ck[k];if(v&&navigator.vibrate)navigator.vibrate(8);if(v)ck[k]=true;else delete ck[k];save();sync({[k]:v});
+    document.querySelectorAll(`[data-row="${CSS.escape(k)}"]`).forEach(r=>r.setAttribute('aria-checked',v));h.setAttribute('aria-pressed',v);
+    if(k.startsWith('shop.')){const y=scrollY;shop();scrollTo(0,y);} return;}
+  const m=e.target.closest('[data-more]');
+  if(m){const p=document.getElementById('m-'+m.dataset.more),o=p.hidden;p.hidden=!o;m.setAttribute('aria-expanded',o);return;}
+  if(e.target.id==='clr'){const o={};PLAN.shop.forEach(s=>{if(ck[s.id]){delete ck[s.id];o[s.id]=false}});save();sync(o);shop();}
+});
+const VIEWS=['shop','recipes','cook','macros','cost'];
+function route(){const h=location.hash.slice(1), v=VIEWS.includes(h)?h:(h.startsWith('r-')?'recipes':'shop');
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  progress(); if(h.startsWith('r-')){const el=document.getElementById(h);if(el)el.scrollIntoView();} else scrollTo(0,0);}
+addEventListener('hashchange',route);
+draw();route();
+
+/* hooks for the sync script */
+window.MPKey=PLAN.id; window.MPLocal=()=>ck; window.MPMigrate=migrate;
+window.MPApply=remote=>{let ch=false;for(const k in remote){const v=!!remote[k];if(!!ck[k]!==v){ch=true;if(v)ck[k]=true;else delete ck[k];}}
+  if(!ch)return;save();const y=scrollY;draw();route();scrollTo(0,y);};
+const foot=t=>{$('#foot').innerHTML=`<p>${esc(t)}</p><p>Prices from shop.clarksmarket.com, Dec 22, 2026. Ingredient photos from Wikimedia Commons: <a href="credits.html">who took them</a>. <a href="https://griffinw1.github.io/Aspen-Trip/">Back to the itinerary</a>.</p>`;};
+window.MPSay=foot; foot('Ticks save on this phone.');
+}
+</script>
+<script type="module">
+/* Sync checkmarks across devices through Firestore (doc mealprep/<PLAN.id>, project aspen-trip-2026). */
+const CFG={apiKey:"AIzaSyDzDqs190VhsEhISvWAoRpf308jowhwU98",authDomain:"aspen-trip-2026.firebaseapp.com",projectId:"aspen-trip-2026",
+  storageBucket:"aspen-trip-2026.firebasestorage.app",messagingSenderId:"516453676855",appId:"1:516453676855:web:be1f56636ec65a8ef28cb2"};
+const V="https://www.gstatic.com/firebasejs/11.0.2/";
+const say=t=>window.MPSay&&window.MPSay(t);
+try{
+  const {initializeApp}=await import(V+"firebase-app.js");
+  const {getAuth,signInAnonymously}=await import(V+"firebase-auth.js");
+  const {getFirestore,doc,onSnapshot,setDoc,updateDoc,deleteField}=await import(V+"firebase-firestore.js");
+  const app=initializeApp(CFG,"mealprep");
+  await signInAnonymously(getAuth(app));
+  const ref=doc(getFirestore(app),"mealprep",window.MPKey);
+  window.MPSync={set:o=>setDoc(ref,{checks:o},{merge:true}).catch(()=>say("That tick didn’t sync. It’s saved on this phone."))};
+  let first=true;
+  onSnapshot(ref,snap=>{
+    const d=snap.data();
+    if(first&&!d){const l=window.MPLocal();if(Object.keys(l).length)setDoc(ref,{checks:l},{merge:true});}
+    else if(d&&d.checks){
+      const m=window.MPMigrate(d.checks);
+      if(m.changed){ // move old-style keys to permanent ids, once
+        const up={};for(const k in d.checks)if(!(k in m.map)&&/^(s|c)\d+$|^(taco|bake|pasta|bread)[is]\d+$/.test(k))up['checks.'+k]=deleteField();
+        for(const k in m.map)up['checks.'+k]=true;
+        updateDoc(ref,up).catch(()=>{});
+      }
+      const full={};for(const k in d.checks)if(!/^(s|c)\d+$|^(taco|bake|pasta|bread)[is]\d+$/.test(k))full[k]=d.checks[k];Object.assign(full,m.map);
+      window.MPApply(full);
+    }
+    first=false; say("Ticks sync between your phone and laptop.");
+  },()=>say("Offline. Ticks save on this phone until it’s back."));
+}catch(e){say("Ticks save on this phone.");}
+</script>
+</body>
+</html>
